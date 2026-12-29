@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8">
+<title>Pierushakki</title>
+<meta name="description" content="Oikea shakki, jossa jokainen siirto kulkee pierun voimalla. Tussit vastaan Pikselit: pelaa kaverin kanssa netissä, samalla laitteella tai bottia vastaan.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7acdfa">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Pierushakki">
+<link rel="stylesheet" href="style.css">
+</head><body data-screen="home">
+<canvas id="back" aria-hidden="true"></canvas>
+
+<main id="home">
+  <div class="hero">
+    <h1><span class="marker">Pieru</span> <span class="pixel">SHAKKI</span></h1>
+    <button id="stage" aria-label="Pieraise"></button>
+  </div>
+  <div class="start">
+    <button id="resume" class="big gold" hidden>Jatka peliä</button>
+    <button id="toNet" class="big green">Moninpeli netissä</button>
+    <button id="toDuo" class="big">Kaksi pelaajaa tässä</button>
+    <button id="toBots" class="big">Bottia vastaan</button>
+    <div class="row"><button id="site" aria-label="QR-koodi pelin osoitteeseen"></button><a class="btn" href="https://kajoster.github.io/pierupeli/pelihalli/">Pelihalliin</a><button class="mute"></button></div>
+  </div>
+</main>
+
+<main id="play">
+  <section id="foe" class="side"><div class="who"><b></b><span></span></div><div class="lost"></div></section>
+  <div id="board" tabindex="0" role="application" aria-label="Shakkilauta. Liiku nuolilla, valitse Enterillä."></div>
+  <section id="me" class="side"><div class="who"><b></b><span></span></div><div class="lost"></div></section>
+  <nav id="bar"><button id="toot" class="green">PIERAISE!</button><button id="takeback">Peru</button><button id="menu">Valikko</button><button class="mute"></button></nav>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<p id="say" class="sr" role="status"></p>
+<div id="shade" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle"><header><h2 id="ptitle"></h2><button id="pclose">Sulje</button></header><div id="pbody"></div></section></div>
+<script src="vendor/peerjs.min.js"></script><script src="vendor/qrcode.js"></script>
+<script type="module" src="js/main.js"></script>
+</body></html>
