@@ -2,7 +2,7 @@
 
 Oikea shakki, jossa jokainen siirto kulkee pierun voimalla. Pierupelin tussihahmot (Tussit) pelaavat Kick Boxingin pikselihahmoja (Pikselit) vastaan.
 
-Pelaa: https://kajoster.github.io/pierushakki/
+Pelaa: https://pierupojat.fi/pierushakki/
 
 - **Moninpeli netissä:** toinen tekee pelin, toinen liittyy koodilla, linkillä tai QR-koodilla. Jos yhteys pätkii tai sivu latautuu uudestaan, peli jatkuu samasta kohdasta.
 - **Kaksi pelaajaa samalla laitteella** tai **kuusi eritasoista bottia**.

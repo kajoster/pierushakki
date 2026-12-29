@@ -3,7 +3,7 @@ import * as V from './kuvat.js';
 import {fart, sfx, sound, unlock, sleep, toggle, setTune} from './aanet.js';
 import * as W from './verkko.js';
 const {net} = W, $ = s => document.querySelector(s), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-const SITE = 'https://kajoster.github.io/pierushakki/', here = () => /^https?:$/.test(location.protocol) ? location.origin + location.pathname : SITE;
+const SITE = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : 'https://kajoster.github.io/pierushakki/', here = () => SITE;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, rand = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
 const TEAM = {1: 'Tussit', '-1': 'Pikselit'}, WORTH = [0, 1, 3, 3, 5, 9, 0];
 const NAMES = [, 'sotilas', 'ratsu', 'lähetti', 'torni', 'kuningatar', 'kuningas'];
