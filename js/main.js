@@ -124,7 +124,7 @@ function table(dt) {
 function play(m, far) {
   const g = G.game, side = g.turn, u = g.push(m); if (!u) return false; sel = -1; const n = g.log.length, end = g.end, check = g.check;
   if (G.mode === 'net' && !far) W.send({t: 'mv', g: G.no, n: n - 1, m});
-  save(); if (end?.win && G.mode === 'solo' && end.win === G.me) { const w = store.get('voitot') || []; if (!w.includes(G.level)) store.set('voitot', [...w, G.level]); }
+  save(); if (end?.win && G.mode === 'solo' && end.win === G.me) { window.tilasto?.(`voitto, ${BOTS[G.level][0]}`); const w = store.get('voitot') || []; if (!w.includes(G.level)) store.set('voitot', [...w, G.level]); }
   queue(async my => {
     if (waiting > 3) { setMen(); return; } // jäätiin jälkeen (puhelin oli kiinni): hypätään tilanteeseen
     await animate(u, side); if (my !== epoch) return;
@@ -149,6 +149,7 @@ function save() {
   store.set('peli', G.mode === 'net' ? (net.role ? {...base, no: G.no, role: net.role, code: net.code, key: G.key, friend: G.friend} : null) : ended() || !base.moves.length ? null : base);
 }
 function begin(o) { // uusi tai jatkuva peli
+  if (!o.moves?.length) window.tilasto?.(o.mode === 'net' ? 'kaverin kanssa netissä' : o.mode === 'duo' ? 'kaksi samalla laitteella' : `bottia vastaan, ${BOTS[o.level || 0][0]}`);
   botJob++; thinking = false; G = {no: 1, quit: null, level: 0, ...o, game: Game.replay(o.moves || []) || new Game()}; flip = G.me < 0; cur = -1; idle = 12; puffs = []; words = []; reset(); go('play'); if (!G.game.log.length) sfx.bell(); hud(); ask(); if (ended()) over();
 }
 function go(s) { screen = s; document.body.dataset.screen = s; setTune(s === 'home' ? 'walk' : ''); layout(); if (s === 'home') { puffs = []; words = []; const p = store.get('peli'); $('#resume').hidden = !p; $('#resume').textContent = p?.mode === 'net' ? 'Jatka netissä: ' + p.code : 'Jatka peliä'; } }
