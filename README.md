@@ -15,4 +15,4 @@ Peli on pelkkiä staattisia tiedostoja, eikä sitä tarvitse kääntää. Sään
 
 Kokeile omalla koneella: `python3 -m http.server`. Testit: `node test/saannot.mjs` (säännöt ja botti) ja `node test/selain.js` (peli selaimessa, ohje tiedoston alussa).
 
-Moninpelissä [PeerJS](https://peerjs.com/) yhdistää laitteet suoraan toisiinsa, ja QR-koodin piirtää [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator).
+Moninpelissä [PeerJS](https://peerjs.com/) yhdistää laitteet suoraan toisiinsa. Jos suora yhteys ei aukea, `js/vara.js` kuljettaa samat viestit salattuina julkisen viestipalvelun kautta (testi: `node test/reitti.js`). QR-koodin piirtää [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator).
